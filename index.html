@@ -249,7 +249,7 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMappingExposure = 1.45;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -263,10 +263,11 @@
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-    const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4, 6, 4); scene.add(key);
-    const fill = new THREE.DirectionalLight(0xc8d8ff, 0.7); fill.position.set(-4, 2, -3); scene.add(fill);
-    const rim = new THREE.DirectionalLight(0xffffff, 0.5); rim.position.set(0, -3, -4); scene.add(rim);
+    scene.add(new THREE.AmbientLight(0xffffff, 1.25));
+    const key = new THREE.DirectionalLight(0xffffff, 3.0); key.position.set(4, 6, 4); scene.add(key);
+    const fill = new THREE.DirectionalLight(0xc8d8ff, 1.0); fill.position.set(-4, 2, -3); scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xffffff, 0.7); rim.position.set(0, -3, -4); scene.add(rim);
+    const top = new THREE.DirectionalLight(0xffffff, 0.8); top.position.set(0, 8, 0); scene.add(top);
     const grid = new THREE.GridHelper(14, 28, 0x333740, 0x24272e); scene.add(grid);
 
     function fitViewport() {
